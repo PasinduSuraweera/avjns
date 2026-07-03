@@ -1,0 +1,38 @@
+# Render blueprint for the AVJNS backend (FastAPI).
+# Deploy: Render Dashboard -> New -> Blueprint -> point at this repo.
+# Secrets (GROQ_API_KEY, SUPABASE_*) are set in the dashboard, NOT here.
+services:
+  - type: web
+    name: avjns-backend
+    runtime: python
+    plan: starter            # free tier OOMs on torch; "starter" (512MB+) is safer
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Single worker: the embedding model + torch are memory-heavy; more workers
+    # multiply RAM. Bump workers only on a larger plan.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: AVJNS_GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: AVJNS_EMBED_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+      # Secrets — set these in the Render dashboard (sync:false keeps them
+      # out of git; Render will prompt for a value on first deploy).
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      # CORS: set to your Vercel URL after the frontend is deployed, e.g.
+      #   https://avjns.vercel.app
+      - key: AVJNS_CORS_ORIGINS
+        sync: false
+      # Keep admin ingest disabled in a shared deploy.
+      - key: AVJNS_ENABLE_ADMIN_INGEST
+        value: "false"
+      - key: AVJNS_DEBUG_LOGGING
+        value: "false"
