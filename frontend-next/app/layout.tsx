@@ -15,7 +15,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "SilentJustice, a private space to talk",
+  title: "AVJNS | A private space to talk",
   description:
     "Anonymous, victim-centered legal navigation for Sri Lanka. Information only, not legal advice.",
   robots: { index: false, follow: false },

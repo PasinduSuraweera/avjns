@@ -11,6 +11,29 @@ function LockIcon() {
     </svg>
   );
 }
+
+// Brand mark: a protective shield holding a soft speech bubble. Uses the active
+// category accent so it stays part of the theme.
+function LogoMark({ accent, accentDeep }: { accent: string; accentDeep: string }) {
+  return (
+    <div
+      className="flex h-9 w-9 flex-none items-center justify-center rounded-[11px]"
+      style={{ background: `linear-gradient(140deg, ${accent}, ${accentDeep})` }}
+      aria-hidden
+    >
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+        <path
+          d="M32 8 L52 15 V32 C52 44 43 52 32 56 C21 52 12 44 12 32 V15 Z"
+          fill="rgba(255,255,255,.22)"
+        />
+        <path
+          d="M24 24 h16 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-9 l-6 5 v-5 h-1 a4 4 0 0 1 -4 -4 v-7 a4 4 0 0 1 4 -4 Z"
+          fill="#fff"
+        />
+      </svg>
+    </div>
+  );
+}
 export function TopBar({
   t,
   accent,
@@ -30,6 +53,7 @@ export function TopBar({
     <header className="flex h-[66px] flex-none items-center justify-between border-b border-line bg-paper3 px-6">
       {/* brand */}
       <div className="flex items-center gap-3">
+        <LogoMark accent={accent} accentDeep={accentDeep} />
         <div className="leading-tight">
           <div className="max-w-[420px] font-serif-bold text-[15px] italic leading-snug text-ink sm:text-[16px]">
             {t.brand}
