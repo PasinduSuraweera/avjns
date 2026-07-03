@@ -187,7 +187,20 @@ async def chat(req: ChatRequest):
         yield b"\n\n__AVJNS_META__\n"
         yield json.dumps(meta, ensure_ascii=False).encode("utf-8")
 
-    return StreamingResponse(gen(), media_type="text/plain; charset=utf-8")
+    return StreamingResponse(
+        gen(),
+        media_type="text/plain; charset=utf-8",
+        headers={
+            # Disable proxy/CDN buffering so the live progress phases reach the
+            # browser incrementally instead of being held and delivered all at
+            # once. "X-Accel-Buffering: no" is honoured by nginx-style proxies;
+            # no-cache + no-transform stop intermediaries from buffering or
+            # rewriting the stream.
+            "Cache-Control": "no-cache, no-transform",
+            "X-Accel-Buffering": "no",
+            "Connection": "keep-alive",
+        },
+    )
 
 
 @app.post("/api/chat/json", response_model=ChatResponse)
